@@ -2380,7 +2380,11 @@ void UpdateApplication() {
 			} else if (KSandbox::isSnap()) {
 				return "https://snapcraft.io/telegram-desktop";
 			}
+#ifdef Q_OS_WIN
+			return "https://github.com/F3N1KS/tdesktop";
+#else
 			return "https://desktop.telegram.org";
+#endif
 #endif // OS_WIN_STORE || OS_MAC_STORE
 		}();
 		UrlClickHandler::Open(url);

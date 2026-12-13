@@ -2237,6 +2237,9 @@ void Application::startShortcuts() {
 }
 
 void Application::RegisterUrlScheme() {
+	if (Platform::IsWindows()) {
+		return;
+	}
 	const auto arguments = Launcher::Instance().customWorkingDir()
 		? u"-workdir \"%1\""_q.arg(cWorkingDir())
 		: QString();

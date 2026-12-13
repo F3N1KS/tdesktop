@@ -617,3 +617,5 @@ Keep per-subscription state in `lifetime.make_state<T>()`, behind a
 that is one-shot (`rpl::take(1)`, a self-destroying subscription, a
 `crl::on_main` or `crl::async` callback, a `done` or `error` callback) is not
 this trap.
+
+CustomGram rules in SECURITY.md and BUILD.md apply to all work.

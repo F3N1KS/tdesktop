@@ -34,7 +34,7 @@ enum {
 
 inline const char *cGUIDStr() {
 #ifndef OS_MAC_STORE
-	static const char *gGuidStr = "{87A94AB0-E370-4cde-98D3-ACC110C5967D}";
+	static const char *gGuidStr = "{BC54EC0B-33A5-4A27-B7C5-0C8789F33842}";
 #else // OS_MAC_STORE
 	static const char *gGuidStr = "{E51FB841-8C0B-4EF9-9E9E-5A0078567627}";
 #endif // OS_MAC_STORE
@@ -42,7 +42,9 @@ inline const char *cGUIDStr() {
 	return gGuidStr;
 }
 
-#if defined TDESKTOP_API_ID && defined TDESKTOP_API_HASH
+#if defined CUSTOMGRAM_LOCAL_API
+#include "../../../private/customgram_api.h"
+#elif defined TDESKTOP_API_ID && defined TDESKTOP_API_HASH
 
 constexpr auto ApiId = TDESKTOP_API_ID;
 constexpr auto ApiHash = QT_STRINGIFY(TDESKTOP_API_HASH);
@@ -64,7 +66,9 @@ constexpr auto ApiHash = QT_STRINGIFY(TDESKTOP_API_HASH);
 // Your users will start getting internal server errors on login
 // if you deploy an app using those 'api_id' and 'api_hash'.
 
+#ifndef CUSTOMGRAM_API_TEST
 #error You are required to provide API_ID and API_HASH.
+#endif
 
 constexpr auto ApiId = 17349;
 constexpr auto ApiHash = "344583e45741c457fe1862106095a5eb";

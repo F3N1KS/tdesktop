@@ -37,7 +37,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
 namespace {
 
 rpl::producer<TextWithEntities> Text1() {
-	return tr::lng_about_text1(
+	return tr::lng_customgram_about(
 		lt_api_link,
 		tr::lng_about_text1_api(tr::url(u"https://core.telegram.org/api"_q)),
 		tr::marked);
@@ -66,17 +66,14 @@ rpl::producer<TextWithEntities> Text3() {
 } // namespace
 
 void AboutBox(not_null<Ui::GenericBox*> box) {
-	box->setTitle(u"Telegram Desktop"_q);
+	box->setTitle(u"CustomGram DEV 0.1.0"_q);
 
 	auto layout = box->verticalLayout();
 
 	const auto version = layout->add(
 		object_ptr<Ui::LinkButton>(
 			box,
-			tr::lng_about_version(
-				tr::now,
-				lt_version,
-				currentVersionText()),
+			u"Telegram Desktop %1"_q.arg(currentVersionText()),
 			st::aboutVersionLink),
 		QMargins(
 			st::boxRowPadding.left(),

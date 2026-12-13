@@ -576,7 +576,10 @@ win:
 stage('jom', """
 win:
     powershell -Command "iwr -OutFile ./jom.zip https://master.qt.io/official_releases/jom/jom_1_1_3.zip"
-    powershell -Command "Expand-Archive ./jom.zip"
+    powershell -Command "if ((Get-FileHash jom.zip -Algorithm SHA256).Hash -ne '128fdd846fe24f8594eed37d1d8929a0ea78df563537c0c1b1861a635013fff8') { exit 1 }"
+    mkdir jom
+    tar -xf jom.zip -C jom
+    if not exist jom\\jom.exe exit /b 1
     del jom.zip
 """, 'ThirdParty')
 
@@ -684,7 +687,7 @@ mac:
 """)
 
 stage('mozjpeg', """
-    git clone -b v4.1.5 https://github.com/mozilla/mozjpeg.git
+    git clone --depth 1 -b v4.1.5 https://github.com/mozilla/mozjpeg.git
     cd mozjpeg
 win:
     cmake . ^
@@ -721,7 +724,7 @@ mac:
 """)
 
 stage('openssl3', """
-    git clone -b openssl-3.5.10 https://github.com/openssl/openssl openssl3
+    git clone --depth 1 -b openssl-3.5.10 https://github.com/openssl/openssl openssl3
     cd openssl3
 win32:
     perl Configure no-shared no-tests debug-VC-WIN32 /FS
@@ -1661,7 +1664,7 @@ branch = 'v$QT' + ('-lts-lgpl' if qt.startswith('6.2.') else '')
 stage('qt_' + qt, """
     git clone -b """ + branch + """ https://github.com/qt/qt5.git qt_$QT
     cd qt_$QT
-    git submodule update --init --recursive --progress qtbase qtimageformats qtshadertools qtsvg
+    git submodule update --init --recursive --depth 1 --progress qtbase qtimageformats qtshadertools qtsvg
 depends:patches/qtbase_""" + qt + """/*.patch
 depends:patches/qtsvg_""" + qt + """/*.patch
 win32_win64:

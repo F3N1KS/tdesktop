@@ -152,15 +152,6 @@ Launcher::Launcher(int argc, char *argv[])
 : Core::Launcher(argc, argv) {
 }
 
-int Launcher::exec() {
-	const auto native = readArgumentsHook(0, nullptr);
-	if (const auto result = InstallUpdateIfRequested(
-			native ? *native : arguments())) {
-		return *result;
-	}
-	return Core::Launcher::exec();
-}
-
 void Launcher::initHook() {
 	if (cTestAgent()) {
 		InstallTestAgentCrashHandling();

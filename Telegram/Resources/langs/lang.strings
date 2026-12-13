@@ -408,6 +408,9 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
 "lng_edit_caption_attach" = "Sorry, you can't attach new media while editing a message.";
 "lng_edit_caption_voice" = "Sorry, you can't edit messages when you have an unsent voice message.";
 
+"lng_customgram_test" = "Unofficial Telegram API test. Do not sign in.";
+"lng_customgram_intro" = "Unofficial client using the Telegram API.";
+"lng_customgram_about" = "CustomGram is an unofficial client using the {api_link}.";
 "lng_intro_about" = "Welcome to the official Telegram Desktop app.\nIt's fast and secure.";
 "lng_start_msgs" = "Start Messaging";
 

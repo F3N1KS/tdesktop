@@ -14,7 +14,14 @@ if (TDESKTOP_API_TEST)
     set(TDESKTOP_API_HASH 344583e45741c457fe1862106095a5eb)
 endif()
 
-if (TDESKTOP_API_ID STREQUAL "0" OR TDESKTOP_API_HASH STREQUAL "")
+if (WIN32 AND NOT TDESKTOP_API_TEST)
+    if (NOT TDESKTOP_API_HASH STREQUAL "" OR NOT TDESKTOP_API_ID STREQUAL "0")
+        message(FATAL_ERROR "Use the local CustomGram credentials script only. See BUILD.md.")
+    endif()
+    if (NOT EXISTS "${CMAKE_SOURCE_DIR}/../private/customgram_api.h")
+        message(FATAL_ERROR "Missing private/customgram_api.h. See BUILD.md.")
+    endif()
+elseif (TDESKTOP_API_ID STREQUAL "0" OR TDESKTOP_API_HASH STREQUAL "")
     message(FATAL_ERROR
     " \n"
     " PROVIDE: -D TDESKTOP_API_ID=[API_ID] -D TDESKTOP_API_HASH=[API_HASH]\n"

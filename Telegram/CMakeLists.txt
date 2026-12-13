@@ -3189,6 +3189,14 @@ else()
     set(bundle_identifier_plist ${bundle_identifier})
 endif()
 
+if (WIN32)
+    if (TDESKTOP_API_TEST)
+        set(output_name CustomGramTest)
+    else()
+        set(output_name CustomGram)
+    endif()
+endif()
+
 set_target_properties(Telegram PROPERTIES
     OUTPUT_NAME ${output_name}
     MACOSX_BUNDLE_GUI_IDENTIFIER ${bundle_identifier}
@@ -3226,12 +3234,19 @@ source_group(TREE ${CMAKE_CURRENT_SOURCE_DIR}/Telegram PREFIX Resources FILES ${
 
 target_include_directories(Telegram PRIVATE ${src_loc})
 
-target_compile_definitions(Telegram
-PRIVATE
-    TDESKTOP_API_ID=${TDESKTOP_API_ID}
-    TDESKTOP_API_HASH=${TDESKTOP_API_HASH}
-    G_LOG_DOMAIN="Telegram"
-)
+if (WIN32)
+    if (TDESKTOP_API_TEST)
+        target_compile_definitions(Telegram PRIVATE CUSTOMGRAM_API_TEST)
+    else()
+        target_compile_definitions(Telegram PRIVATE CUSTOMGRAM_LOCAL_API)
+    endif()
+else()
+    target_compile_definitions(Telegram PRIVATE
+        TDESKTOP_API_ID=${TDESKTOP_API_ID}
+        TDESKTOP_API_HASH=${TDESKTOP_API_HASH}
+    )
+endif()
+target_compile_definitions(Telegram PRIVATE G_LOG_DOMAIN="CustomGram")
 
 get_property(is_multi_config GLOBAL PROPERTY GENERATOR_IS_MULTI_CONFIG)
 if (APPLE

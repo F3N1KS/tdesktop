@@ -7,6 +7,8 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
 */
 #include "logs.h"
 
+#include "base/platform/base_platform_info.h"
+
 #include "core/crash_reports.h"
 #include "core/launcher.h"
 #include "core/update_channel.h"
@@ -376,7 +378,7 @@ bool DebugModeEnabled = false;
 } // namespace
 
 void SetDebugEnabled(bool enabled) {
-	DebugModeEnabled = enabled;
+	DebugModeEnabled = enabled && !Platform::IsWindows();
 }
 
 bool DebugEnabled() {
@@ -438,7 +440,6 @@ void start() {
 	LOG(("Executable dir: %1, name: %2").arg(cExeDir(), cExeName()));
 	LOG(("Initial working dir: %1").arg(launcher.initialWorkingDir()));
 	LOG(("Working dir: %1").arg(cWorkingDir()));
-	LOG(("Command line: %1").arg(launcher.arguments().join(' ')));
 	if (!crashCatchingWarning.isEmpty()) {
 		LOG((crashCatchingWarning));
 	}
@@ -449,11 +450,7 @@ void start() {
 		return;
 	}
 
-#ifdef Q_OS_WIN
-	if (cWorkingDir() == psAppDataPath()) { // fix old "Telegram Win (Unofficial)" version
-		MoveOldDataFiles(psAppDataPathOld());
-	}
-#elif !defined Q_OS_MACOS && !defined _DEBUG // fix first version
+#if !defined Q_OS_WIN && !defined Q_OS_MACOS && !defined _DEBUG
 	MoveOldDataFiles(launcher.initialWorkingDir());
 #endif
 

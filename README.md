@@ -1,3 +1,28 @@
+# CustomGram DEV 0.1.0
+
+Личный неофициальный клиент для Windows x64 на основе [Telegram Desktop v7.5.3](https://github.com/telegramdesktop/tdesktop/releases/tag/v7.5.3). Использует [Telegram API](https://core.telegram.org/api) и MTProto. Изменены идентификация и интеграция с Windows. Общий дизайн и механизмы авторизации сохранены.
+
+## Быстрый старт
+
+Из `D:\CustomGram\tdesktop` выполните команды по очереди. При первой сборке сначала установите инструменты по [BUILD.md](BUILD.md). Остановитесь при ненулевом коде выхода.
+
+```powershell
+.\customgram\prepare.cmd
+.\customgram\build.cmd test
+.\customgram\run.cmd test
+```
+
+Вариант `test` предназначен только для проверки окна и ввода текста. Не сканируйте QR-код и не отправляйте номер. Для работы со своим аккаунтом следуйте разделу «Личная сборка» в [BUILD.md](BUILD.md).
+
+[Архитектура](ARCHITECTURE.md) · [Самопроверка безопасности](SECURITY.md) · [План](ROADMAP.md) · [История](CHANGELOG.md)
+
+Установщик, публикация и автоматическая замена EXE отключены или не используются. Обновляйте клиент вручную из проверенных исходников. Сохранены [LICENSE](LICENSE) и [LEGAL](LEGAL), включая исключение для OpenSSL.
+
+---
+
+Ниже приведено исходное описание Telegram Desktop. Ссылки на готовые клиенты и статусы сборки относятся к upstream.
+
+
 # [Telegram Desktop][telegram_desktop] – Official Messenger
 
 This is the complete source code and the build instructions for the official [Telegram][telegram] messenger desktop client, based on the [Telegram API][telegram_api] and the [MTProto][telegram_proto] secure protocol.

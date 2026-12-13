@@ -12,8 +12,11 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
 
 #include "base/platform/win/wrl/wrl_implements_h.h"
 
-// {F11932D3-6110-4BBC-9B02-B2EC07A1BD19}
-class DECLSPEC_UUID("F11932D3-6110-4BBC-9B02-B2EC07A1BD19") ToastActivator
+#ifdef CUSTOMGRAM_API_TEST
+class DECLSPEC_UUID("C5E0888D-3C2E-4C8A-BA91-9A34E572BB06") ToastActivator
+#else
+class DECLSPEC_UUID("354206A3-3548-43F3-8E60-D79869010D34") ToastActivator
+#endif
 	: public ::Microsoft::WRL::RuntimeClass<
 		::Microsoft::WRL::RuntimeClassFlags<::Microsoft::WRL::ClassicCom>,
 		INotificationActivationCallback,

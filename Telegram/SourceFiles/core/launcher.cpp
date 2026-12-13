@@ -19,6 +19,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
 #include "core/version.h"
 #include "base/concurrent_timer.h"
 
+#include <QtCore/QFileInfo>
 #include <QtCore/QLoggingCategory>
 #include <QtCore/QStandardPaths>
 #include <QtCore/QLibraryInfo>
@@ -340,7 +341,7 @@ void Launcher::init() {
 	prepareSettings();
 	initQtMessageLogging();
 
-	QApplication::setApplicationName(u"TelegramDesktop"_q);
+	QApplication::setApplicationName(u"CustomGram"_q);
 
 #if QT_VERSION < QT_VERSION_CHECK(6, 0, 0)
 	// fallback session management is useless for tdesktop since it doesn't have
@@ -394,6 +395,28 @@ int Launcher::exec() {
 	}
 
 	// Must be started before Platform is started.
+	if (Platform::IsWindows()) {
+		if (cExeDir().isEmpty()) {
+			return 1;
+		}
+#ifdef CUSTOMGRAM_API_TEST
+		const auto profile = cExeDir() + u"CustomGramTestData"_q;
+#else
+		const auto profile = cExeDir() + u"CustomGramData"_q;
+#endif
+		const auto storage = profile + u"/tdata"_q;
+		const auto linked = [](const QString &path) {
+			const auto info = QFileInfo(path);
+			return info.isSymLink() || info.isJunction();
+		};
+		if (linked(profile)
+			|| linked(storage)
+			|| !QDir().mkpath(storage)
+			|| !QDir::setCurrent(profile)) {
+			return 1;
+		}
+		cForceWorkingDir(profile);
+	}
 	Logs::start();
 	base::options::init(cWorkingDir() + "tdata/experimental_options.json");
 
@@ -473,7 +496,7 @@ void Launcher::writeInstallBetaVersionsSetting() {
 }
 
 bool Launcher::checkPortableVersionFolder() {
-	return CheckPortableVersionFolder();
+	return Platform::IsWindows() || CheckPortableVersionFolder();
 }
 
 QStringList Launcher::readArguments(int argc, char *argv[]) const {
@@ -637,14 +660,17 @@ void Launcher::processArguments() {
 	}
 
 	static const auto RegExp = QRegularExpression("[^a-z0-9\\-_]");
-	gTestAgent = parseResult.contains("-testagent");
-	gDebugMode = parseResult.contains("-debug") || gTestAgent;
+	gTestAgent = !Platform::IsWindows()
+		&& parseResult.contains("-testagent");
+	gDebugMode = !Platform::IsWindows()
+		&& (parseResult.contains("-debug") || gTestAgent);
 	gKeyFile = parseResult
 		.value("-key", {})
 		.join(QString())
 		.toLower()
 		.replace(RegExp, {});
 	gLaunchMode = parseResult.contains("-autostart") ? LaunchModeAutoStart
+		: Platform::IsWindows() ? LaunchModeNormal
 		: parseResult.contains("-fixprevious") ? LaunchModeFixPrevious
 		: parseResult.contains("-cleanup") ? LaunchModeCleanup
 		: LaunchModeNormal;
@@ -653,7 +679,9 @@ void Launcher::processArguments() {
 	gStartInTray = parseResult.contains("-startintray");
 	gQuit = parseResult.contains("-quit");
 	_customWorkingDir = parseResult.value("-workdir", {}).join(QString());
-	if (!_customWorkingDir.isEmpty()) {
+	if (Platform::IsWindows()) {
+		_customWorkingDir.clear();
+	} else if (!_customWorkingDir.isEmpty()) {
 		_customWorkingDir = QDir(_customWorkingDir).absolutePath() + '/';
 	}
 
