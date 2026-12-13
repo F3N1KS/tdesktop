@@ -17,6 +17,7 @@ cd /d "%CGROOT%\tdesktop" || exit /b 1
 call "%CGROOT%\tools\VS2026\VC\Auxiliary\Build\vcvars64.bat" 10.0.26100.0 -vcvars_ver=14.44 || exit /b 1
 if not "%Platform%"=="x64" exit /b 1
 if not "%VCToolsVersion:~0,5%"=="14.44" exit /b 1
+set "VSLANG=1033"
 git --version || exit /b 1
 python -V || exit /b 1
 cmake --version || exit /b 1

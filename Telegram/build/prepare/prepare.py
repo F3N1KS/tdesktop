@@ -997,7 +997,7 @@ mac:
 """)
 
 stage('libavif', """
-    git clone -b v1.4.2 https://github.com/AOMediaCodec/libavif.git
+    git clone --depth 1 -b v1.4.2 https://github.com/AOMediaCodec/libavif.git
     cd libavif
 win:
     cmake . ^
@@ -1027,7 +1027,7 @@ mac:
 
 stage('libwebp', """
 depends:patches/libwebp.patch
-    git clone -b v1.6.0 https://github.com/webmproject/libwebp.git
+    git clone --depth 1 -b v1.6.0 https://github.com/webmproject/libwebp.git
     cd libwebp
     git apply ../patches/libwebp.patch
 win:
@@ -1068,11 +1068,12 @@ mac:
 
 stage('libjxl', """
 depends:patches/libjxl.patch
-    git clone -b v0.13.0 --recursive https://github.com/libjxl/libjxl.git
+    git clone --depth 1 -b v0.13.0 --recursive --shallow-submodules https://github.com/libjxl/libjxl.git
     cd libjxl
     git apply ../patches/libjxl.patch
     cd third_party
     cd brotli
+    git fetch --depth 1 origin refs/tags/v1.2.1:refs/tags/v1.2.1
     git checkout v1.2.1
     cd ..
     cd ..
@@ -1117,7 +1118,7 @@ mac:
 """)
 
 stage('libvpx', """
-    git clone https://github.com/webmproject/libvpx.git
+    git clone --depth 1 -b v1.14.1 https://github.com/webmproject/libvpx.git
 depends:patches/libvpx/*.patch
     cd libvpx
     git checkout v1.14.1
@@ -1180,7 +1181,7 @@ mac:
 """)
 
 stage('liblcms2', """
-    git clone -b lcms2.20 https://github.com/mm2/Little-CMS.git liblcms2
+    git clone --depth 1 -b lcms2.20 https://github.com/mm2/Little-CMS.git liblcms2
     cd liblcms2
 win:
 depends:python/Scripts/activate.bat
@@ -1223,9 +1224,11 @@ stage('regex', """
 """)
 
 stage('ffmpeg', """
-    git clone -b release/8.1 https://github.com/FFmpeg/FFmpeg.git ffmpeg
+    git init ffmpeg
     cd ffmpeg
-    git checkout b591b1fc0f69af869a2462963b96ef8aeeb456b6
+    git remote add origin https://github.com/FFmpeg/FFmpeg.git
+    git fetch --depth 1 origin b591b1fc0f69af869a2462963b96ef8aeeb456b6
+    git checkout FETCH_HEAD
 depends:cache_keys/opus
 depends:patches/ffmpeg/*.patch
 win:
@@ -1404,7 +1407,7 @@ mac:
 
 stage('libheif', """
 depends:patches/libheif.patch
-    git clone -b v1.23.7 https://github.com/strukturag/libheif.git
+    git clone --depth 1 -b v1.23.7 https://github.com/strukturag/libheif.git
     cd libheif
     git apply ../patches/libheif.patch
 win:
@@ -1645,9 +1648,11 @@ win32_win64:
 if win:
     stage('tg_angle', """
 win32_win64:
-    git clone https://github.com/desktop-app/tg_angle.git
+    git init tg_angle
     cd tg_angle
-    git checkout efb528a712b4e0575f43c7cc5cdb21643b6da10b
+    git remote add origin https://github.com/desktop-app/tg_angle.git
+    git fetch --depth 1 origin efb528a712b4e0575f43c7cc5cdb21643b6da10b
+    git checkout FETCH_HEAD
     cmake -B out ^
         -DTG_ANGLE_SPECIAL_TARGET=%SPECIAL_TARGET% ^
         -DTG_ANGLE_ZLIB_INCLUDE_PATH=%LIBS_DIR%/zlib
@@ -1662,7 +1667,7 @@ qtAngleCmake = os.path.realpath(os.path.join(
 modifiedEnv['QT_ANGLE_CMAKE'] = qtAngleCmake
 branch = 'v$QT' + ('-lts-lgpl' if qt.startswith('6.2.') else '')
 stage('qt_' + qt, """
-    git clone -b """ + branch + """ https://github.com/qt/qt5.git qt_$QT
+    git clone --depth 1 -b """ + branch + """ https://github.com/qt/qt5.git qt_$QT
     cd qt_$QT
     git submodule update --init --recursive --depth 1 --progress qtbase qtimageformats qtshadertools qtsvg
 depends:patches/qtbase_""" + qt + """/*.patch
@@ -1807,10 +1812,12 @@ win:
 """)
 
 stage('tg_owt', """
-    git clone https://github.com/desktop-app/tg_owt.git
+    git init tg_owt
     cd tg_owt
-    git checkout b0f60203a4348eb4062346a18276170a499f9234
-    git submodule update --init --recursive
+    git remote add origin https://github.com/desktop-app/tg_owt.git
+    git fetch --depth 1 origin b0f60203a4348eb4062346a18276170a499f9234
+    git checkout FETCH_HEAD
+    git submodule update --init --recursive --depth 1
 depends:cache_keys/opus
 win:
     SET MOZJPEG_PATH=$LIBS_DIR/mozjpeg

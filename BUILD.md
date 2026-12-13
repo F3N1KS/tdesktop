@@ -20,6 +20,7 @@
 
 ```bat
 downloads\vs_buildtools.exe --wait --passive --norestart --nocache ^
+  --addProductLang en-US ^
   --installPath D:\CustomGram\tools\VS2026 --path cache=D:\CustomGram\cache\vs ^
   --add Microsoft.VisualStudio.Workload.VCTools ^
   --add Microsoft.VisualStudio.Component.VC.Tools.x86.x64 ^
@@ -27,6 +28,8 @@ downloads\vs_buildtools.exe --wait --passive --norestart --nocache ^
   --add Microsoft.VisualStudio.Component.Windows11SDK.26100 ^
   --add Microsoft.VisualStudio.Component.VC.CMake.Project
 ```
+
+Английские ресурсы MSVC обязательны для распознавания компилятора в configure FFmpeg. Если есть только русские ресурсы, добавьте English в Visual Studio Installer → Modify → Language packs. Проверьте, что при VSLANG=1033 первая строка вывода cl начинается с Microsoft.
 
 SDK Windows и системные компоненты установщика могут занимать место на C. Скрипт `customgram\env.cmd` устанавливает переменные только для текущего процесса. Для x64 он вызывает `vcvars64.bat 10.0.26100.0 -vcvars_ver=14.44`. Применяется актуальное требование из документации тега, хотя корневой AGENTS.md ещё упоминает VS 2022.
 
