@@ -3190,6 +3190,16 @@ else()
 endif()
 
 if (WIN32)
+    option(CUSTOMGRAM_LOW_MEMORY "Build without MSVC debug symbols for the main target." OFF)
+    if (CUSTOMGRAM_LOW_MEMORY)
+        set_property(TARGET Telegram PROPERTY MSVC_DEBUG_INFORMATION_FORMAT "")
+    endif()
+    if (CUSTOMGRAM_MAIN_JOBS)
+        set_target_properties(Telegram PROPERTIES
+            VS_GLOBAL_UseMultiToolTask true
+            VS_GLOBAL_MultiProcMaxCount "${CUSTOMGRAM_MAIN_JOBS}"
+        )
+    endif()
     if (TDESKTOP_API_TEST)
         set(output_name CustomGramTest)
     else()

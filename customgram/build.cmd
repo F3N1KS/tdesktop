@@ -1,5 +1,7 @@
 @echo off
 setlocal
+set "CL_MPCount=2"
+set "MSBUILDDISABLENODEREUSE=1"
 call "%~dp0env.cmd" || exit /b 1
 set "MODE=%~1"
 if /I "%MODE%"=="test" (
@@ -22,7 +24,7 @@ if not exist "%CGROOT%\Libraries\win64\cache_keys\tdesktop_rust" (
 )
 cd Telegram || exit /b 1
 python ..\.agents\skills\process-inbox\scripts\workspace.py build-wait
-call configure.bat x64 -DTDESKTOP_API_TEST=%TEST_API% -DDESKTOP_APP_ENABLE_LTO=OFF || exit /b 1
+call configure.bat x64 -DTDESKTOP_API_TEST=%TEST_API% -DCUSTOMGRAM_MAIN_JOBS=3 -DCUSTOMGRAM_LOW_MEMORY=ON -DDESKTOP_APP_ENABLE_LTO=OFF || exit /b 1
 cd .. || exit /b 1
 python .agents\skills\process-inbox\scripts\workspace.py build-wait
 cmake --build out --config Debug --target Telegram --parallel 2 || exit /b 1
